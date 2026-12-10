@@ -187,7 +187,8 @@ body.typing .actions .sticky{bottom:10px}
 .shres{min-height:24px;font-size:15px;line-height:1.5}
 .shres .big{font-size:20px;font-weight:800}
 .shres .bad{color:#A32D2D;font-weight:600}
-.ver{margin:4px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.hdr-end{flex:none;display:flex;align-items:center;gap:8px}
+.ver{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
 .ver img{border-radius:8px;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -3102,7 +3103,7 @@ function vHome(){
   return `
   <div class="row" style="justify-content:space-between;align-items:flex-start">
     <div class="titles" style="gap:8px"><span class="pill">אבחון תקלות קירור ומיזוג</span><h1>על מה עובדים היום?</h1></div>
-    ${inboxBtn}
+    <div class="hdr-end"><div class="ver"><img src="${LOGO}" alt="" width="34" height="34"><span>גרסה ${APP_VERSION}</span></div>${inboxBtn}</div>
   </div>
   ${resumeCard()}
   <div class="list">
@@ -3122,8 +3123,7 @@ function vHome(){
     ${unitCard}
     <button type="button" class="link" data-a="unit">אין מדבקה? זיהוי לפי שאלות קצרות</button>
   </form>
-  ${toastHtml()}
-  <p class="ver"><img src="${LOGO}" alt="" width="28" height="28"><span>גרסה ${APP_VERSION}</span></p>`;
+  ${toastHtml()}`;
 }
 
 function vFaults(){
@@ -3624,7 +3624,7 @@ function render(){
   else if(S.screen === 'sh') shUpdate();
   if(fid){ const el = document.getElementById(fid); if(el){ el.focus(); if(pos){ try{ el.setSelectionRange(pos[0], pos[1]); }catch(e){} } } }
 }
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABIAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDwKPoKsLVaPtU6HiugzZYQDGM8VKq9qXTbS6v7uK0sbaa5uJW2xxQoXdz6ADk132i+ALWN1/4SnxLpejP/AM+4k8+f6EL8oPtuz7VrSpuo7IynNRV2cGEPpWhp2k3t/HK9pbvMIsb9vO3PQkdgTxnpnA7ivXJfAvw5WxyviDWPMxnzP7MbZ9fTH40eFvAmnWfiZw2vWs+lW8HnahP5DxyW0ZG4Rsf7zKN2zJ4wTjiu6lhEpLmf4M5Z4q8W0jzDxP4Yu9IubvcBJa27qn2kEbGLDgA9yeeBzwT0FczKBmvQfivq2jNr15DBpd1FArKtraecYTCu3/WEMjZLDGfunp1FefSMCM9M1hjKcac+VG2Hm5wUn1K8gopJPrRXJY6UQg5q5pdrPf3sVpbJvlkPGTgAdSSewAySazlbv0xXRWrppHg3Ur+VSl3dOLZR0YQBVdx7F2aNPoWqbjtcsXnie00Gyaz0aSWMTLteWH5bi+7E7v8AlnDnoO/o3Uc8+t+JbsFYLxtLibqlmTGzf70md7fi34Cui+DmneGNY8RzJ40sdSuhKUd7ixuBG0KsdudhUhlHHAwQOldv4tg+E7ST2HhS11nZa83eqXl0vlwJnAIjC5d2IIRMgnqcAEjam3P3U7ES01OP+GHgXxD4w1tETVtRitY2H2m6+0OSueQq5blyAcDOMAk4AJrs/ix4ntfDFhZeG/DUUZhDCcq7M4ljV8l5G4ZzK65LHllQHgMAJ/Cfjnw3FaQaXbavpmkWLlo2iN0GdIs/MHI+9JJjLsOwAHGADxdafDq68Xanc3Ivbtk2S3UtpfMYreNgBGi5i+8RtRIxliSBxyR7LoTw9Lm3f5f8H+up5nP7XEcktl+JwH/CXHxJbfZNWd53jJYS3B3XFrk8kP8AxxEnoenoOpyNVtZrC8ktLhQJI/TkEEZBHsRyKTx/4e1Lw/r8gk0q50WZcT29vcSCR1jYfKGYAB+OGxxnI7Vr3LLrfgXTL+GPF1ZSG1bJyzQMrOgPqUZJU+gWvFnPm1e56ajY5p2/KiombI4oqLlkNnGbu6gtAcGeVIs+m5gP610Xju8t7ia6gijIjuNTF3Cf+mBjyo/764+qe1cpaXX2S8trtskQTxyn6KwJ/lXomi6TpuvaK1tqEogeCZo7S6TBKszElDnqGwDsJBznBznPPJ2epaV0zov2U9Mg1X4kaha3AUxrpDuAR3EseP51zXxg0LV/h74pj8P6Rq92kU9uNQlVvLdTJIzDP3PRcd/StD4W3114A8c6hNe7UzY+Skin5ZA0yjK5/wB08HkHrRrOv/8ACQeLh4ku1NxNZRraW8TgESXAZmQc8FUU7znjhQetdWGozqT02M5yUY+ZJfR32k+D7S01iaG81q4cz/vYo1W3KgZL7VGI4gQW/vSNt/hrz9td1CS5h0/RJZltkkZ4Z2H7+W4I+a5J/wCehGQv9xScYJJrr7zw3428VwKug+HtV1C0u8Ga/jiJS52scIjHrGpyc/xsSx7V6D4G+DJ8FaXN47+Jt1baJY2UTG3tpJA0juQQCQO+CdqDJJI6AV6eOxHJFU4bL+v67HPRg225bsyPjR4qh8XfD7wpeXkSjWrOBIrpwAC29fmz7bl3f8CNcD4Au4Entbe4yIbbUjeTgf8APuse5h/31x9X96z3vL3xx4tuI9OiFrbTTCRRK2Et4h8se4jv04GST0zXUappOn6FojWVsTI91KkVzetgGQhgQgA+6qjLbASc4LHOAPEqtQ91HZBc2pwupRfY9QurPOfs88kP/fLFf6UVUvrsXl9d3ik7Z7iSUZ9GYkfzoqkybFJzujYHuK0tE1YwQySPCk7FBDdKZjGWA+657HoCD1BFZQ6VGJJrS7S7tgN69VPRh6H2qZK41odNrN/e6rfLIZfOkmWIRAyAsMMeCRxgYySP4R+FOuZ7hpBYadZXep2tvG3mGJeZiW+c+rAuPm29cBegrM00291elthgaVQZREirIsJYfLlRjcx/ixwoyeTzqaoX07VLd7y1HlRxEqsLbGhiEhA8sHIwB6g+p6k10Uqjpw0diJK7NjQfjH46sb+GG01e4hSLCC2lt4VVgONgKrlTjgYxjtXdfFPw1rfjn4fQeN9L1i91OO1JN7BfytPNbpxvKL6p1IA5Xkelcfqup+GtUsTuskjuZY/KGozxfMy46cHAfpyfmXGM7TkWvBnxG1DQLL7JcCW3lC+XOTgiaP8AgmGPlYjocdefWlKV17u40u+xyHh/UF0eEHTp3ltcebLO6rE8rMCBgMeMDHU8An1xVXXdZeaCOREEP7sw2aed5hUH7zDsOpy3Via1PGWmNakeJIbJDpbsX2wwrIsbt02MeFjY98Hacj0rjjJNd3T3d0f3j9AOijsB7VzOC5i76E6YWIIOwopjE0VoSNBwacSCMUUUAOg1K60y1vILSCBjeqqSyOpLhAc7VP8ACD378das3PiXU75bCW8tLOebT4jDC7K24oTnDEEZI5weuDg5ooqPIZDHr5jkZ10W3jZvvLFcOiN9U5Bqtfajc3wHl2NjYhWLD7PDg59CTnj2oooasxmn4V8beJfDMc0GmtbtazgrPaXMYmt5QeuY3yOfbFU7m6F3O9wtnb2e858mDd5a/wC6GJIHtmiimnd3EQsaKKKoR//Z';
 const TABS = [['diag', 'אבחון', 'tdiag'], ['gas', 'סרגל גזים', 'tgas'], ['sh', 'חום־יתר', 'tsh']];
 function renderTabbar(){
