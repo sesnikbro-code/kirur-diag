@@ -1,5 +1,5 @@
 /* עבודה בלי קליטה: קודם מהרשת, כדי שגרסה חדשה תופיע בפתיחה הבאה. העותק השמור משמש רק בלי רשת. */
-const SHELL = 'kd-shell-v3';
+const SHELL = 'kd-shell-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).catch(() => {}).then(() => self.skipWaiting()));
