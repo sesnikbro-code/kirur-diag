@@ -1,0 +1,16 @@
+{
+  "name": "אבחון תקלות קירור",
+  "short_name": "אבחון קירור",
+  "lang": "he", "dir": "rtl",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#FAFBF5", "theme_color": "#1F2622",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "סרגל גזים", "short_name": "סרגל גזים", "url": "./?tab=gas", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "חום־יתר וקירור־יתר", "short_name": "חום־יתר", "url": "./?tab=sh", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "רשימת התקלות", "short_name": "תקלות", "url": "./?tab=faults", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}

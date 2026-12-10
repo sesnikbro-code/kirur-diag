@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אבחון תקלות קירור</title>
+<meta name="theme-color" content="#1F2622">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -183,6 +187,7 @@ body.typing .actions .sticky{bottom:10px}
 .shres{min-height:24px;font-size:15px;line-height:1.5}
 .shres .big{font-size:20px;font-weight:800}
 .shres .bad{color:#A32D2D;font-weight:600}
+.ver{margin:4px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -3116,7 +3121,8 @@ function vHome(){
     ${unitCard}
     <button type="button" class="link" data-a="unit">אין מדבקה? זיהוי לפי שאלות קצרות</button>
   </form>
-  ${toastHtml()}`;
+  ${toastHtml()}
+  <p class="ver">גרסה ${APP_VERSION}</p>`;
 }
 
 function vFaults(){
@@ -3617,6 +3623,7 @@ function render(){
   else if(S.screen === 'sh') shUpdate();
   if(fid){ const el = document.getElementById(fid); if(el){ el.focus(); if(pos){ try{ el.setSelectionRange(pos[0], pos[1]); }catch(e){} } } }
 }
+const APP_VERSION = '1.0';
 const TABS = [['diag', 'אבחון', 'tdiag'], ['gas', 'סרגל גזים', 'tgas'], ['sh', 'חום־יתר', 'tsh']];
 function renderTabbar(){
   const box = document.querySelector('#tabbar .in'); if(!box) return;
@@ -3954,7 +3961,17 @@ document.getElementById('tabbar').addEventListener('click', e => {
 document.addEventListener('focusin', e => { if(e.target.matches && e.target.matches('input:not([type=range]):not([type=file]), textarea')) document.body.classList.add('typing'); });
 document.addEventListener('focusout', () => { setTimeout(() => { const a = document.activeElement; if(!(a && a.matches && a.matches('input:not([type=range]):not([type=file]), textarea'))) document.body.classList.remove('typing'); }, 60); });
 /* ---------- start ---------- */
+(function(){
+  /* כניסה מקיצור דרך במסך הבית: ?tab=gas / sh / faults */
+  let t = null;
+  try{ t = new URLSearchParams(location.search).get('tab'); }catch(e){}
+  if(t === 'gas' || t === 'sh') S.screen = t;
+  else if(t === 'faults'){ S.faultsBack = 'home'; S.faultsDev = '100'; S.screen = 'faults'; }
+})();
 render();
+if('serviceWorker' in navigator && /github\.io$/.test(location.hostname)){
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
 (async function init(){
   const C = window.claude;
   if(!C || typeof C.use !== 'function') return;
